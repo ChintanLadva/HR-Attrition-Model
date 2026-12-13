@@ -4,7 +4,7 @@ import streamlit as st
 
 @st.cache_resource
 def load_model():
-    return joblib.load("model.pkl")
+    return joblib.load("HR_Deployement.pkl")
 
 
 st.set_page_config(
