@@ -9,11 +9,11 @@ def load_model():
 
 st.set_page_config(
     page_title="Employee Attrition Prediction",
-    page_icon="📊",
+    page_icon="",
     layout="centered"
 )
 
-st.title("📊 Employee Attrition Prediction")
+st.title("Employee Attrition Prediction")
 st.write("Enter employee details to predict whether the employee may leave the company.")
 
 try:
@@ -87,21 +87,3 @@ if st.button("Predict Attrition", type="primary", use_container_width=True):
             st.success("Prediction: NO — Employee is unlikely to leave the company.")
         else:
             st.info(f"Predicted Attrition: {prediction}")
-
-        # Show probability only when the loaded model supports it.
-        if hasattr(model, "predict_proba"):
-            probabilities = model.predict_proba(input_data)[0]
-            classes = list(model.classes_)
-            probability_df = pd.DataFrame({
-                "Attrition": classes,
-                "Probability (%)": [round(float(p) * 100, 2) for p in probabilities]
-            })
-            st.write("Prediction Probability")
-            st.dataframe(probability_df, hide_index=True, use_container_width=True)
-
-    except Exception as e:
-        st.error(
-            "Prediction nahi ho payi. Check karein ki model.pkl isi 6-column input "
-            "format aur categorical values ke saath train hua hai. "
-            f"Technical details: {e}"
-        )
