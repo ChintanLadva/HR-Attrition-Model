@@ -9,7 +9,7 @@ def load_model():
 
 
 st.set_page_config(page_title="Employee Attrition Prediction", page_icon="📊", layout="centered")
-st.title("📊 Employee Attrition Prediction")
+st.title("Employee Attrition Prediction")
 st.write("Enter employee details to predict whether the employee may leave the company.")
 
 try:
